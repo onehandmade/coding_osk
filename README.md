@@ -4,7 +4,7 @@ A mouse-operated on-screen keyboard for programming, written in AutoHotkey v2 (`
 
 Made by Dani. Dani is *mozgássérült* (mobility-impaired) and builds accessibility tools where game and software companies don't.
 
----
+--- AI warning: This program was written with the help of an AI assistant (Claude by Anthropic). AI-written code can contain mistakes, and it has not been tested on every Windows setup or every game and program. Use it at your own risk
 
 ## Requirements
 
