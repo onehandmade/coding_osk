@@ -1,0 +1,13 @@
+AI NOTICE / MI-FIGYELMEZTETÉS
+
+EN: Coding On-Screen Keyboard v2 was written with the help of an AI (Claude, by Anthropic) for Dani, who builds
+accessibility tools. The code was checked by reading it and with automatic syntax checks, but the AI could
+not run it on a real Windows machine, so it may contain bugs. Please test it before you rely on it.
+If something misbehaves, use the emergency killswitch hotkey (Ctrl+Alt+K by default) and send the
+error message to whoever maintains the tool. It is provided as is, without any warranty.
+
+HU: Coding On-Screen Keyboard v2 mesterséges intelligencia (Claude, Anthropic) segítségével készült Dani számára, aki
+akadálymentesítő eszközöket fejleszt. A kódot átolvasással és automatikus szintaxis-ellenőrzéssel
+ellenőrizték, de az MI nem tudta valódi Windows gépen futtatni, ezért hibákat tartalmazhat. Használat előtt
+próbáld ki. Ha valami rosszul működik, használd a vészleállító gyorsbillentyűt (alapból Ctrl+Alt+K),
+és küldd el a hibaüzenetet. Garancia nélkül, „ahogy van” biztosítjuk.

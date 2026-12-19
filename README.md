@@ -1,10 +1,18 @@
 # Coding On-Screen Keyboard
 
-A mouse-operated on-screen keyboard for programming, written in AutoHotkey v2 (`coding_osk.ahk`, one file).
+**Version 2**
+
+A mouse-operated on-screen keyboard for programming, written in AutoHotkey v2 
 
 Made by Dani. Dani is *mozgássérült* (mobility-impaired) and builds accessibility tools where game and software companies don't.
 
---- AI warning: This program was written with the help of an AI assistant (Claude by Anthropic). AI-written code can contain mistakes, and it has not been tested on every Windows setup or every game and program. Use it at your own risk
+---
+
+## AI notice
+
+This program was written with the help of an AI (Claude, by Anthropic). The code was checked by reading it and with automatic syntax checks, but it was not run on a real Windows machine by the AI, so it may contain bugs. Please test it before you rely on it. If something goes wrong, use the emergency killswitch hotkey (Ctrl+Alt+K by default) and report the error message.
+
+---
 
 ## Requirements
 
@@ -24,6 +32,7 @@ The keyboard **never takes focus**. It types into whatever window you were using
 | Part | What it does |
 |---|---|
 | **Tabs** | Switch between Letters, Brackets, Symbols, Keywords, Snippets, Keys and Custom. If the window is narrow, **◀ ▶** arrows scroll the tabs. |
+| **Lang: ...** | Switches the programming language of the **Keywords** and **Snippets** tabs. Each click goes to the next language (see below). |
 | **▼ Collapse / ▲ Expand** | Shrinks the keyboard to a thin bar so you can see your code. Clicking a tab expands it again. |
 | **Snap** | Puts the keyboard back flush against the bottom edge of the screen. |
 | **Settings** | Hotkeys, transparency, HUD, auto-collapse, launcher, About. |
@@ -45,12 +54,33 @@ Example: click **Ctrl**, then **c** on the Letters tab, to send Ctrl+C. Click **
 - **Letters** is a full QWERTY layout with digits.
 - **Brackets** has single brackets and quotes, plus pair buttons (`()`, `[]`, `{}`, `<>`, `""`, `''`, backticks, `${}`, `/* */`, `<!-- -->`). A pair types both characters and puts the cursor between them.
 - **Symbols** has operators such as `==`, `===`, `!==`, `=>`, `->`, `&&`, `||`, `??`, `+=` and `...`.
-- **Keywords** has common keywords for several languages (`if`, `else`, `for`, `function`, `def`, `class`, `import`, `return`, `try`, `catch`, `async`, `await` and more). They type with a trailing space.
-- **Snippets** has short templates that place the cursor inside: `if`, `for`, `while`, `function`, `arrow`, `def`, `class`, `try`, `console.log`, `print`, `import`, `from ... import`, `lambda`, comments and TODO.
+- **Keywords** has the common keywords of the current language. They type with a trailing space.
+- **Snippets** has short templates of the current language that place the cursor inside, for example `if (|) {}` or `def |():`.
 - **Keys** has editing and navigation: Home, End, PgUp, PgDn, arrows, word jumps, delete word, select line, delete line, Copy, Cut, Paste, Undo, Redo, Select all, Save, Find, Replace, Comment, Autocomplete, and F2/F5/F9/F10/F11/F12.
 - **Custom** has your own buttons (see below).
 
 If your editor auto-closes brackets, pair buttons may type one character too many. Use the single bracket buttons in that case.
+
+---
+
+## Programming languages
+
+The **Keywords** and **Snippets** tabs follow the current language. Click the **Lang** button on the bar to go to the next one, or pick one directly in **Settings**. The choice is remembered.
+
+| Language | Examples of what it has |
+|---|---|
+| General | the mixed keyword and snippet set from earlier versions (JavaScript and Python together) |
+| Python | `def`, `class`, `with open`, list comprehension, `__init__`, `if __name__ == "__main__":` |
+| AutoHotkey | `#Requires AutoHotkey v2.0`, `Send`, `MsgBox`, `Hotkey`, `SetTimer`, `Gui`, `Map`, `for k, v in` |
+| JavaScript | `const`, arrow functions, `async`, `.map`, `.filter`, `fetch`, `console.log`, `import` |
+| C/C++ | `#include`, `main`, `printf`, `std::cout`, `std::vector`, `struct`, `template` |
+| C# | `using`, `namespace`, `Main`, `foreach`, `Console.WriteLine`, `prop` |
+| Java | `main`, `System.out.println`, `for each`, `ArrayList`, `@Override` |
+| Rust | `fn`, `let mut`, `match`, `impl`, `println!`, `vec!`, `#[derive()]` |
+| Go | `func`, `if err != nil`, `range`, `fmt.Println`, `go`, `defer` |
+| Lua | `function`, `local`, `pairs`, `ipairs`, `require` |
+| SQL | `SELECT`, `INSERT INTO`, `UPDATE`, `JOIN`, `GROUP BY`, `ORDER BY` |
+| HTML/CSS | tags such as `<div>` and `<a>`, and properties such as `color:` and `display: flex;` |
 
 ---
 
@@ -71,6 +101,7 @@ Click **Settings** (or use the tray menu):
 
 - **Hotkeys:** click a box, then press the keys you want. The killswitch can't be left empty, and two actions can't share the same hotkey.
 - **Keyboard transparency:** 100%, 92%, 80%, 67% or 51%.
+- **Programming language** for the Keywords and Snippets tabs.
 - **Show HUD overlay.**
 - **Auto-collapse after each key:** the keyboard shrinks again after every tap, so your code stays visible.
 - **Show a small 'Open keyboard' button while hidden.**
@@ -119,6 +150,20 @@ When the script exits, by killswitch, tray Exit or crash handler, it releases Ct
 - **A hotkey does nothing:** another program may be using it. Pick a different one in Settings.
 - **Reset everything:** close the script and delete `coding_osk.ini`.
 
+## What's new
+
+**Version 2**
+- Programming languages: the **Lang** button and a Settings drop-down switch the Keywords and Snippets tabs between General, Python, AutoHotkey, JavaScript, C/C++, C#, Java, Rust, Go, Lua, SQL and HTML/CSS.
+- A **Collapse / Expand** button, so you can see your code.
+- A **Settings** window with customizable hotkeys, transparency, HUD, auto-collapse and the launcher; the About button moved into Settings (it can be shown on the bar again).
+- A small **⌨ Open keyboard** button while the keyboard is hidden, and **◀ ▶** arrows when there are too many tabs.
+- An AI notice in the About window.
+
+**Version 1**
+- The first version: tabs, one-shot and locked modifiers, snippets, custom buttons, the HUD and the emergency killswitch.
+
 ## OSK Maker
 
-OSK Maker v3 (`OSK_Makerv3.ahk`) has a simpler **Coding keyboard** preset based on this one. It can be exported as its own `.ahk` or `.exe`. See `README_OSK_Maker.md`.
+OSK Maker v4 (`OSK_Makerv4.ahk`) has a **Coding keyboard** preset that follows this keyboard: the same bar and features, with one tab per programming language instead of the Keywords and Snippets tabs (Letters, Brackets, Symbols, Python, AutoHotkey, JavaScript, C/C++, C#, Java, Rust, Go, Lua, SQL, HTML/CSS, Keys, Custom), a pinned row for Tab, Enter, Backspace and the arrows, Collapse / Expand, a Settings window with customizable hotkeys, a HUD, an "Open keyboard" button, auto-collapse and an emergency killswitch. It can be exported as its own `.ahk` or `.exe`, and you can edit its keys in the editor first. See `README_OSK_Maker.md`.
+
+The differences: the exported keyboard does not remember which tab was open, the sticky Ctrl, Shift and Alt buttons replace the Ctrl, Shift, Alt and Win modifier row, and its Custom tab and settings are saved in an `.ini` file named after the exported script.
